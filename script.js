@@ -5,6 +5,87 @@
 
 
 /* ========================================
+   0. DAY / NIGHT THEME TOGGLE
+======================================== */
+
+const themeToggle = document.getElementById("themeToggle");
+const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+function applyTheme(theme) {
+
+    const isDark = theme === "dark";
+
+    if (isDark) {
+
+        document.documentElement.setAttribute("data-theme", "dark");
+
+    } else {
+
+        document.documentElement.removeAttribute("data-theme");
+
+    }
+
+    if (themeToggle) {
+
+        const label = isDark ? "Switch to day mode" : "Switch to night mode";
+
+        themeToggle.setAttribute("aria-pressed", isDark ? "true" : "false");
+        themeToggle.setAttribute("aria-label", label);
+        themeToggle.setAttribute("title", label);
+
+    }
+
+    if (themeColorMeta) {
+
+        themeColorMeta.setAttribute("content", isDark ? "#111111" : "#ff6b00");
+
+    }
+
+}
+
+if (themeToggle) {
+
+    const savedTheme = (() => {
+
+        try {
+
+            return localStorage.getItem("tt-theme");
+
+        } catch (error) {
+
+            return null;
+
+        }
+
+    })();
+
+    applyTheme(savedTheme === "dark" ? "dark" : "light");
+
+    themeToggle.addEventListener("click", () => {
+
+        const isCurrentlyDark =
+            document.documentElement.getAttribute("data-theme") === "dark";
+
+        const nextTheme = isCurrentlyDark ? "light" : "dark";
+
+        applyTheme(nextTheme);
+
+        try {
+
+            localStorage.setItem("tt-theme", nextTheme);
+
+        } catch (error) {
+
+            // Ignore storage errors (e.g. private browsing restrictions)
+
+        }
+
+    });
+
+}
+
+
+/* ========================================
    1. MOBILE NAVIGATION
 ======================================== */
 
@@ -154,7 +235,7 @@ window.addEventListener("load", updateActiveNavigation);
 ======================================== */
 
 const revealElements = document.querySelectorAll(
-    ".about-content, .mvv-card, .activity-card, .committee-card, .gallery-item, .contact-info, .contact-form"
+    ".about-content, .mvv-card, .activity-card, .activity-list-panel, .sport-category-card, .committee-card, .gallery-item, .contact-info, .contact-form"
 );
 
 if ("IntersectionObserver" in window) {
@@ -178,7 +259,7 @@ if ("IntersectionObserver" in window) {
 
         },
         {
-            threshold: 0.12
+            threshold: 0.08
         }
     );
 
@@ -447,5 +528,248 @@ if (contactForm) {
             `mailto:${CLUB_EMAIL}?subject=${mailSubject}&body=${mailBody}`;
 
     });
+
+}
+
+
+/* ========================================
+   7. SPORT CATEGORIES & TEAMS VIEW
+======================================== */
+
+const SPORT_CATEGORIES = {
+    cricket: {
+        name: "Cricket",
+        image: "assets/category-cricket.jpg",
+        alt: "Thunder Titans Cricket ground and players",
+        kicker: "CATEGORY 01 / THUNDER TITANS",
+        subtitle: "Cricket Tournament • Ruposi Zatra, Silimpur, Tangail",
+        teams: [
+            {
+                name: "Warriors Of Ruposi Zatra",
+                logo: "assets/team-warriors.jpg",
+                tag: "TEAM 01",
+                styleClass: "team-warriors",
+                description:
+                    "Competing in Thunder Titans Cricket Tournament with discipline, teamwork and fighting spirit."
+            },
+            {
+                name: "Tigers Of Ruposi Zatra",
+                logo: "assets/team-tigers.jpg",
+                tag: "TEAM 02",
+                styleClass: "team-tigers",
+                description:
+                    "Competing in Thunder Titans Cricket Tournament with fearless energy, unity and sportsmanship."
+            }
+        ]
+    },
+    football: {
+        name: "Football",
+        image: "assets/category-football.jpg",
+        alt: "Thunder Titans Football match on the field",
+        kicker: "CATEGORY 02 / THUNDER TITANS",
+        subtitle: "Senior Football • Junior Football • Mini-Bar Football Night Tournament",
+        teams: [
+            {
+                name: "Warriors Of Ruposi Zatra",
+                logo: "assets/team-warriors.jpg",
+                tag: "TEAM 01",
+                styleClass: "team-warriors",
+                description:
+                    "Representing Thunder Titans across Senior, Junior and Mini-Bar Night Football tournaments."
+            },
+            {
+                name: "Tigers Of Ruposi Zatra",
+                logo: "assets/team-tigers.jpg",
+                tag: "TEAM 02",
+                styleClass: "team-tigers",
+                description:
+                    "Representing Thunder Titans across Senior, Junior and Mini-Bar Night Football tournaments."
+            }
+        ]
+    },
+    volleyball: {
+        name: "Volleyball",
+        image: "assets/category-volleyball.jpg",
+        alt: "Thunder Titans Volleyball players at the net",
+        kicker: "CATEGORY 03 / THUNDER TITANS",
+        subtitle: "Volleyball Tournament • Ruposi Zatra, Silimpur, Tangail",
+        teams: [
+            {
+                name: "Warriors Of Ruposi Zatra",
+                logo: "assets/team-warriors.jpg",
+                tag: "TEAM 01",
+                styleClass: "team-warriors",
+                description:
+                    "Competing in Thunder Titans Volleyball Tournament built on coordination and resilience."
+            },
+            {
+                name: "Tigers Of Ruposi Zatra",
+                logo: "assets/team-tigers.jpg",
+                tag: "TEAM 02",
+                styleClass: "team-tigers",
+                description:
+                    "Competing in Thunder Titans Volleyball Tournament built on speed, power and teamwork."
+            }
+        ]
+    }
+};
+
+const teamsSection = document.getElementById("teams");
+const sportCategoriesView = document.getElementById("sportCategoriesView");
+const sportDetailView = document.getElementById("sportDetailView");
+const sportBackBtn = document.getElementById("sportBackBtn");
+const sportDetailImage = document.getElementById("sportDetailImage");
+const sportDetailKicker = document.getElementById("sportDetailKicker");
+const sportDetailTitle = document.getElementById("sportDetailTitle");
+const sportDetailSubtitle = document.getElementById("sportDetailSubtitle");
+const sportTeamsGrid = document.getElementById("sportTeamsGrid");
+const sportCategoryCards = document.querySelectorAll(".sport-category-card");
+const sportTabButtons = document.querySelectorAll("[data-sport-tab]");
+
+let lastSportCard = null;
+
+function createTeamCard(team, sportName) {
+
+    const card = document.createElement("article");
+    card.className = `team-squad-card ${team.styleClass}`;
+
+    const logoStage = document.createElement("div");
+    logoStage.className = "team-logo-stage";
+
+    const logoImg = document.createElement("img");
+    logoImg.className = "team-logo-img";
+    logoImg.src = team.logo;
+    logoImg.alt = `${team.name} Logo`;
+    logoImg.loading = "lazy";
+
+    logoStage.appendChild(logoImg);
+
+    const body = document.createElement("div");
+    body.className = "team-squad-body";
+
+    const headingWrap = document.createElement("div");
+
+    const badgeRow = document.createElement("div");
+    badgeRow.className = "team-badge-row";
+
+    const slotTag = document.createElement("span");
+    slotTag.className = "team-slot-tag";
+    slotTag.textContent = team.tag;
+
+    badgeRow.appendChild(slotTag);
+
+    const teamTitle = document.createElement("h4");
+    teamTitle.textContent = team.name;
+
+    headingWrap.appendChild(badgeRow);
+    headingWrap.appendChild(teamTitle);
+
+    const desc = document.createElement("p");
+    desc.className = "team-squad-desc";
+    desc.textContent = team.description;
+
+    const meta = document.createElement("div");
+    meta.className = "team-squad-meta";
+
+    const sportPill = document.createElement("span");
+    sportPill.className = "team-meta-pill";
+    sportPill.textContent = `Sport: ${sportName}`;
+
+    const clubPill = document.createElement("span");
+    clubPill.className = "team-meta-pill";
+    clubPill.textContent = "Club: Thunder Titans";
+
+    meta.appendChild(sportPill);
+    meta.appendChild(clubPill);
+
+    body.appendChild(headingWrap);
+    body.appendChild(desc);
+    body.appendChild(meta);
+
+    card.appendChild(logoStage);
+    card.appendChild(body);
+
+    return card;
+
+}
+
+function openSportCategory(sportKey, triggerElement = null) {
+
+    const sport = SPORT_CATEGORIES[sportKey];
+
+    if (!sport || !sportCategoriesView || !sportDetailView || !sportTeamsGrid) {
+        return;
+    }
+
+    if (triggerElement) {
+        lastSportCard = triggerElement;
+    }
+
+    if (sportDetailImage) {
+        sportDetailImage.src = sport.image;
+        sportDetailImage.alt = sport.alt;
+    }
+    sportDetailKicker.textContent = sport.kicker;
+    sportDetailTitle.textContent = sport.name;
+    sportDetailSubtitle.textContent = sport.subtitle;
+
+    sportTeamsGrid.innerHTML = "";
+    sport.teams.forEach(team => {
+        sportTeamsGrid.appendChild(createTeamCard(team, sport.name));
+    });
+
+    sportTabButtons.forEach(tab => {
+        const isActive = tab.getAttribute("data-sport-tab") === sportKey;
+        tab.classList.toggle("active", isActive);
+        tab.setAttribute("aria-selected", isActive ? "true" : "false");
+    });
+
+    sportCategoriesView.hidden = true;
+    sportDetailView.hidden = false;
+
+    if (teamsSection) {
+        teamsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    if (sportBackBtn && triggerElement) {
+        sportBackBtn.focus({ preventScroll: true });
+    }
+
+}
+
+function showAllSportCategories() {
+
+    if (!sportCategoriesView || !sportDetailView) return;
+
+    sportDetailView.hidden = true;
+    sportCategoriesView.hidden = false;
+
+    if (lastSportCard && typeof lastSportCard.focus === "function") {
+        lastSportCard.focus({ preventScroll: true });
+    }
+
+}
+
+sportCategoryCards.forEach(card => {
+
+    card.addEventListener("click", () => {
+        const sportKey = card.getAttribute("data-sport");
+        openSportCategory(sportKey, card);
+    });
+
+});
+
+sportTabButtons.forEach(tab => {
+
+    tab.addEventListener("click", () => {
+        const sportKey = tab.getAttribute("data-sport-tab");
+        openSportCategory(sportKey);
+    });
+
+});
+
+if (sportBackBtn) {
+
+    sportBackBtn.addEventListener("click", showAllSportCategories);
 
 }
