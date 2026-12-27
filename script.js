@@ -68,6 +68,25 @@ if (menuToggle && navMenu) {
 
     });
 
+
+    // Close menu on Escape key
+
+    document.addEventListener("keydown", event => {
+
+        if (event.key === "Escape" && navMenu.classList.contains("open")) {
+
+            navMenu.classList.remove("open");
+            menuToggle.classList.remove("active");
+
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.setAttribute("aria-label", "Open navigation menu");
+
+            menuToggle.focus();
+
+        }
+
+    });
+
 }
 
 
@@ -140,6 +159,8 @@ const revealElements = document.querySelectorAll(
 
 if ("IntersectionObserver" in window) {
 
+    document.documentElement.classList.add("js-reveal");
+
     const revealObserver = new IntersectionObserver(
         (entries, observer) => {
 
@@ -185,6 +206,7 @@ if ("IntersectionObserver" in window) {
    5. GALLERY LIGHTBOX
 ======================================== */
 
+const galleryItems = document.querySelectorAll(".gallery-item");
 const galleryImages = document.querySelectorAll(".gallery-item img");
 
 const lightbox = document.getElementById("lightbox");
@@ -195,6 +217,7 @@ const lightboxNext = document.getElementById("lightboxNext");
 const lightboxCounter = document.getElementById("lightboxCounter");
 
 let currentImageIndex = 0;
+let lastFocusedElement = null;
 
 
 function showGalleryImage(index) {
@@ -215,16 +238,18 @@ function showGalleryImage(index) {
 }
 
 
-function openLightbox(index) {
+function openLightbox(index, triggerElement = null) {
 
     if (!lightbox) return;
+
+    lastFocusedElement = triggerElement || document.activeElement;
 
     showGalleryImage(index);
 
     lightbox.classList.add("active");
     lightbox.setAttribute("aria-hidden", "false");
 
-    document.body.style.overflow = "hidden";
+    document.body.classList.add("no-scroll");
 
     lightboxClose.focus();
 
@@ -238,16 +263,22 @@ function closeLightbox() {
     lightbox.classList.remove("active");
     lightbox.setAttribute("aria-hidden", "true");
 
-    document.body.style.overflow = "";
+    document.body.classList.remove("no-scroll");
+
+    if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+
+        lastFocusedElement.focus();
+
+    }
 
 }
 
 
-galleryImages.forEach((image, index) => {
+galleryItems.forEach((item, index) => {
 
-    image.addEventListener("click", () => {
+    item.addEventListener("click", () => {
 
-        openLightbox(index);
+        openLightbox(index, item);
 
     });
 
@@ -333,11 +364,19 @@ document.addEventListener("keydown", event => {
    6. CONTACT FORM
 ======================================== */
 
-// Add your real club email address here.
-
-const CLUB_EMAIL = "yourclubemail@example.com";
+const CLUB_EMAIL = "thundertitans14@gmail.com";
 
 const contactForm = document.getElementById("contactForm");
+const formStatus = document.getElementById("formStatus");
+
+function showFormStatus(message, type) {
+
+    if (!formStatus) return;
+
+    formStatus.textContent = message;
+    formStatus.className = `form-status ${type}`;
+
+}
 
 if (contactForm) {
 
@@ -355,7 +394,7 @@ if (contactForm) {
 
         if (!name || !email || !subject || !message) {
 
-            alert("Please fill in all fields.");
+            showFormStatus("Please fill in all fields.", "error");
 
             return;
 
@@ -368,7 +407,7 @@ if (contactForm) {
 
         if (!emailPattern.test(email)) {
 
-            alert("Please enter a valid email address.");
+            showFormStatus("Please enter a valid email address.", "error");
 
             return;
 
@@ -377,9 +416,9 @@ if (contactForm) {
 
         // Check club email
 
-        if const CLUB_EMAIL = "thundertitans14@gmail.com"; {
+        if (!CLUB_EMAIL || CLUB_EMAIL === "yourclubemail@example.com") {
 
-            alert("Please set your real club email address in script.js first.");
+            showFormStatus("Club email address is not configured yet.", "error");
 
             return;
 
@@ -398,6 +437,11 @@ if (contactForm) {
 
 
         // Open email application
+
+        showFormStatus(
+            "Opening your email app to send the message...",
+            "success"
+        );
 
         window.location.href =
             `mailto:${CLUB_EMAIL}?subject=${mailSubject}&body=${mailBody}`;

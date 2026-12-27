@@ -9,6 +9,7 @@
 :root {
     --orange: #ff6b00;
     --orange-dark: #e85d00;
+    --orange-text: #c44d00;
     --black: #101010;
     --dark: #181818;
     --dark-card: #202020;
@@ -309,6 +310,7 @@ button {
     position: absolute;
     inset: 0;
     background: linear-gradient(90deg, rgba(0,0,0,0.5), transparent);
+    pointer-events: none;
 }
 
 .hero-content {
@@ -620,12 +622,14 @@ button {
 }
 
 .committee-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 25px;
 }
 
 .committee-card {
+    width: calc((100% - 50px) / 3);
     background: var(--white);
     overflow: hidden;
     transition: var(--transition);
@@ -732,6 +736,16 @@ button {
     overflow: hidden;
     background: #dddddd;
     cursor: pointer;
+    border: none;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.gallery-item:focus-visible {
+    outline: 3px solid var(--orange);
+    outline-offset: -3px;
 }
 
 .gallery-item:first-child {
@@ -1194,8 +1208,11 @@ button {
     }
 
     .committee-grid {
-        grid-template-columns: repeat(2, 1fr);
         gap: 15px;
+    }
+
+    .committee-card {
+        width: calc((100% - 15px) / 2);
     }
 
     .committee-image {
@@ -1289,11 +1306,11 @@ button {
     }
 
     .hero-bottom-text {
-        font-size: 8px;
+        font-size: 10px;
     }
 
-    .committee-grid {
-        grid-template-columns: 1fr;
+    .committee-card {
+        width: 100%;
     }
 
     .committee-image {
@@ -1334,7 +1351,7 @@ button {
 
 .contact-detail a {
     display: inline-block;
-    color: #ff6b00;
+    color: var(--orange-text);
     text-decoration: none;
     font-size: 14px;
     font-weight: 500;
@@ -1344,8 +1361,26 @@ button {
 }
 
 .contact-detail a:hover {
-    color: #ffffff;
+    color: var(--black);
     text-decoration: underline;
+}
+
+
+/* ================= FORM STATUS ================= */
+
+.form-status {
+    margin-top: 14px;
+    font-size: 13px;
+    font-weight: 500;
+    min-height: 20px;
+}
+
+.form-status.error {
+    color: #b42318;
+}
+
+.form-status.success {
+    color: #067647;
 }
 
 
@@ -1356,13 +1391,13 @@ button {
 }
 
 .footer-location p a {
-    color: #ff6b00;
+    color: var(--orange);
     text-decoration: none;
     transition: 0.3s ease;
 }
 
 .footer-location p a:hover {
-    color: #ffffff;
+    color: var(--white);
 }
 
 
@@ -1392,7 +1427,7 @@ button {
 }
 
 .developer-credit h3 span {
-    color: #ff6b00;
+    color: var(--orange);
 }
 
 
