@@ -2669,6 +2669,306 @@ button {
 }
 
 
+/* ================= SOCIAL BUTTONS & QR CODES ================= */
+
+.social-links-wrap {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border-color);
+}
+
+.social-links-wrap h4 {
+    font-size: 13px;
+    margin-bottom: 12px;
+    color: var(--text-main);
+}
+
+.social-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.social-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--white);
+    transition: var(--transition);
+}
+
+.social-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.2);
+}
+
+.social-fb {
+    background: #1877f2;
+}
+
+.social-ig {
+    background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
+}
+
+.social-wa {
+    background: #1da851;
+}
+
+.social-qr-section {
+    margin-top: 65px;
+    padding-top: 55px;
+    border-top: 1px solid var(--border-color);
+}
+
+.social-qr-heading {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 38px;
+}
+
+.social-qr-heading h3 {
+    font-family: var(--heading-font);
+    font-size: clamp(32px, 4vw, 44px);
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--text-main);
+}
+
+.social-qr-heading h3 span {
+    color: var(--orange);
+}
+
+.social-qr-heading p {
+    color: var(--text-subtle);
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.social-qr-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.social-qr-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-top: 4px solid var(--orange);
+    box-shadow: var(--card-shadow);
+    padding: 28px 24px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: var(--transition);
+}
+
+.social-qr-card.qr-fb {
+    border-top-color: #1877f2;
+}
+
+.social-qr-card.qr-ig {
+    border-top-color: #dd2a7b;
+}
+
+.social-qr-card.qr-wa {
+    border-top-color: #1da851;
+}
+
+.social-qr-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--card-shadow-hover);
+}
+
+.qr-box {
+    width: 176px;
+    height: 176px;
+    padding: 10px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.qr-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+.qr-platform {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--orange-text);
+    margin-bottom: 4px;
+}
+
+.social-qr-card.qr-fb .qr-platform {
+    color: #1877f2;
+}
+
+[data-theme="dark"] .social-qr-card.qr-fb .qr-platform {
+    color: #60a5fa;
+}
+
+.social-qr-card.qr-ig .qr-platform {
+    color: #c1206a;
+}
+
+[data-theme="dark"] .social-qr-card.qr-ig .qr-platform {
+    color: #f472b6;
+}
+
+.social-qr-card.qr-wa .qr-platform {
+    color: #15803d;
+}
+
+[data-theme="dark"] .social-qr-card.qr-wa .qr-platform {
+    color: #4ade80;
+}
+
+.social-qr-card h4 {
+    font-family: var(--heading-font);
+    font-size: 25px;
+    line-height: 1.15;
+    color: var(--text-main);
+    margin-bottom: 6px;
+    overflow-wrap: anywhere;
+}
+
+.social-qr-card p {
+    font-size: 12px;
+    color: var(--text-subtle);
+    margin-bottom: 18px;
+    flex-grow: 1;
+}
+
+.qr-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 18px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--white);
+    background: var(--orange);
+    transition: var(--transition);
+}
+
+.social-qr-card.qr-fb .qr-action-btn {
+    background: #1877f2;
+}
+
+.social-qr-card.qr-ig .qr-action-btn {
+    background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
+}
+
+.social-qr-card.qr-wa .qr-action-btn {
+    background: #1da851;
+}
+
+.qr-action-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+/* ================= FOOTER SOCIALS ================= */
+
+.footer-socials {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.footer-social-icon {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--white);
+    transition: var(--transition);
+}
+
+.footer-social-icon:hover {
+    transform: translateY(-3px);
+    border-color: transparent;
+}
+
+.footer-social-icon.fb:hover {
+    background: #1877f2;
+}
+
+.footer-social-icon.ig:hover {
+    background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
+}
+
+.footer-social-icon.wa:hover {
+    background: #1da851;
+}
+
+/* ================= FLOATING WHATSAPP ================= */
+
+.whatsapp-float {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 950;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #25d366;
+    color: #ffffff;
+    box-shadow: 0 10px 26px rgba(37, 211, 102, 0.45);
+    transition: var(--transition);
+}
+
+.whatsapp-float:hover {
+    background: #1da851;
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 14px 30px rgba(37, 211, 102, 0.6);
+}
+
+body.no-scroll .whatsapp-float {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .social-qr-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .social-qr-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+    .social-qr-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .whatsapp-float {
+        right: 16px;
+        bottom: 16px;
+        width: 50px;
+        height: 50px;
+    }
+}
+
+
 /* ================= FOOTER CONTACT ================= */
 
 .footer-location p {

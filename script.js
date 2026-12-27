@@ -338,7 +338,7 @@ if (
 ======================================== */
 
 const revealElements = document.querySelectorAll(
-    ".about-content, .mvv-card, .activity-card, .activity-list-panel, .sport-category-card, .committee-card, .gallery-item, .contact-info, .contact-form"
+    ".about-content, .mvv-card, .activity-card, .activity-list-panel, .sport-category-card, .committee-card, .gallery-item, .contact-info, .contact-form, .social-qr-card"
 );
 
 if ("IntersectionObserver" in window) {
