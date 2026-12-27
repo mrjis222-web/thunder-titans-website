@@ -714,6 +714,31 @@ const SPORT_CATEGORIES = {
                     "Competing in Thunder Titans Volleyball Tournament built on speed, power and teamwork."
             }
         ]
+    },
+    badminton: {
+        name: "Badminton",
+        image: "assets/category-badminton.jpg",
+        alt: "Thunder Titans night Badminton tournament match",
+        kicker: "CATEGORY 04 / THUNDER TITANS",
+        subtitle: "Senior Badminton • Junior Badminton • Women's Badminton Tournament",
+        teams: [
+            {
+                name: "Warriors Of Ruposi Zatra",
+                logo: "assets/team-warriors.jpg",
+                tag: "TEAM 01",
+                styleClass: "team-warriors",
+                description:
+                    "Competing across Senior, Junior and Women's Badminton tournaments with agility and focus."
+            },
+            {
+                name: "Tigers Of Ruposi Zatra",
+                logo: "assets/team-tigers.jpg",
+                tag: "TEAM 02",
+                styleClass: "team-tigers",
+                description:
+                    "Competing across Senior, Junior and Women's Badminton tournaments with speed and spirit."
+            }
+        ]
     }
 };
 
