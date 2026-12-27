@@ -212,49 +212,145 @@
 
         <section class="hero" id="home">
 
-            <div class="hero-overlay"></div>
+            <div class="hero-grid-bg" aria-hidden="true"></div>
+            <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+            <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+            <div class="hero-overlay" aria-hidden="true"></div>
 
-            <div class="container hero-content">
+            <div class="container hero-layout">
 
-                <span class="hero-tag">
-                    ESTABLISHED IN 2011
-                </span>
+                <!-- LEFT CONTENT -->
 
-                <h1>
-                    UNITED BY <span>PASSION.</span>
-                    <br>
-                    POWERED BY <span>TEAMWORK.</span>
-                </h1>
+                <div class="hero-content">
 
-                <p>
-                    More than a club. We are a family built on sports,
-                    friendship, social responsibility and humanity.
-                </p>
+                    <span class="hero-tag hero-anim hero-anim-1">
+                        <span class="hero-tag-dot" aria-hidden="true"></span>
+                        ESTABLISHED IN 2011 &bull; TANGAIL
+                    </span>
 
-                <div class="hero-buttons">
+                    <h1 class="hero-anim hero-anim-2">
+                        UNITED BY <span class="hero-accent">PASSION.</span>
+                        <br>
+                        POWERED BY <span class="hero-accent">TEAMWORK.</span>
+                    </h1>
 
-                    <a href="#about" class="btn btn-primary">
-                        Discover Our Club
-                    </a>
+                    <p class="hero-desc hero-anim hero-anim-3">
+                        More than a club. We are a family built on sports,
+                        friendship, social responsibility and humanity.
+                    </p>
 
-                    <a href="#activities" class="btn btn-outline">
-                        Our Activities
-                    </a>
+                    <div class="hero-buttons hero-anim hero-anim-4">
+
+                        <a href="#about" class="btn btn-primary btn-glow">
+                            Discover Our Club <span aria-hidden="true">&rarr;</span>
+                        </a>
+
+                        <a href="#teams" class="btn btn-glass">
+                            View Teams &amp; Sports
+                        </a>
+
+                    </div>
+
+                    <div class="hero-highlights hero-anim hero-anim-5" aria-label="Club highlights">
+
+                        <div class="hero-highlight-pill">
+                            <strong>100+</strong>
+                            <span>Members</span>
+                        </div>
+
+                        <div class="hero-highlight-pill">
+                            <strong>09</strong>
+                            <span>Sports Events</span>
+                        </div>
+
+                        <div class="hero-highlight-pill">
+                            <strong>02</strong>
+                            <span>Club Teams</span>
+                        </div>
+
+                    </div>
+
+                    <div class="hero-location hero-anim hero-anim-6">
+
+                        <span aria-hidden="true">📍</span>
+
+                        <span>
+                            Ruposi Zatra, Silimpur, Tangail, Bangladesh
+                        </span>
+
+                    </div>
 
                 </div>
 
-                <div class="hero-location">
 
-                    <span aria-hidden="true">📍</span>
+                <!-- RIGHT SHOWCASE VISUAL -->
 
-                    <span>
-                        Ruposi Zatra, Silimpur, Tangail, Bangladesh
-                    </span>
+                <div class="hero-visual hero-anim hero-anim-visual">
+
+                    <div class="hero-orbit-ring" aria-hidden="true"></div>
+                    <div class="hero-orbit-ring ring-inner" aria-hidden="true"></div>
+
+                    <div class="hero-showcase-card">
+
+                        <div class="hero-showcase-top">
+                            <span class="showcase-label">OFFICIAL CLUB</span>
+                            <span class="showcase-year">EST. 2011</span>
+                        </div>
+
+                        <div class="hero-crest-wrap">
+                            <img
+                                src="favicon.png"
+                                alt="Thunder Titans Official Club Logo">
+                        </div>
+
+                        <div class="hero-sport-strip" aria-label="Featured sports">
+                            <div class="hero-sport-thumb">
+                                <img src="assets/category-cricket.jpg" alt="Cricket">
+                                <span>Cricket</span>
+                            </div>
+                            <div class="hero-sport-thumb">
+                                <img src="assets/category-football.jpg" alt="Football">
+                                <span>Football</span>
+                            </div>
+                            <div class="hero-sport-thumb">
+                                <img src="assets/category-volleyball.jpg" alt="Volleyball">
+                                <span>Volleyball</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- FLOATING LEGACY BADGE -->
+
+                    <div class="hero-float-card float-top">
+                        <span class="float-icon" aria-hidden="true">⚡</span>
+                        <div class="float-text">
+                            <strong id="yearsActive">15+</strong>
+                            <small>Years of Unity</small>
+                        </div>
+                    </div>
+
+                    <!-- FLOATING TEAMS BADGE -->
+
+                    <a href="#teams" class="hero-float-card float-bottom" aria-label="Explore Warriors and Tigers teams">
+                        <div class="float-team-logos" aria-hidden="true">
+                            <img src="assets/team-warriors.jpg" alt="">
+                            <img src="assets/team-tigers.jpg" alt="">
+                        </div>
+                        <div class="float-text">
+                            <strong>Warriors vs Tigers</strong>
+                            <small>Explore Squads &rarr;</small>
+                        </div>
+                    </a>
 
                 </div>
 
             </div>
 
+
+            <a href="#about" class="hero-scroll-cue" aria-label="Scroll down to About section">
+                <span></span>
+            </a>
 
             <div class="hero-bottom-text">
 
@@ -265,6 +361,50 @@
             </div>
 
         </section>
+
+
+        <!-- ================= SPORTS TICKER MARQUEE ================= -->
+
+        <div class="club-marquee" aria-hidden="true">
+            <div class="marquee-track">
+                <div class="marquee-group">
+                    <span>CRICKET TOURNAMENT</span>
+                    <span class="marquee-dot">✦</span>
+                    <span>SENIOR &amp; JUNIOR FOOTBALL</span>
+                    <span class="marquee-dot">✦</span>
+                    <span>BADMINTON TOURNAMENTS</span>
+                    <span class="marquee-dot">✦</span>
+                    <span>VOLLEYBALL TOURNAMENT</span>
+                    <span class="marquee-dot">✦</span>
+                    <span>MINI-BAR NIGHT FOOTBALL</span>
+                    <span class="marquee-dot">✦</span>
+                    <span>SWIMMING COMPETITION</span>
+                    <span class="marquee-dot">✦</span>
+                    <span>COMMUNITY &amp; HUMANITY</span>
+                    <span class="marquee-dot">✦</span>
+                    <span>SINCE 2011</span>
+                    <span class="marquee-dot">✦</span>
+                </div>
+                <div class="marquee-group">
+                    <span>CRICKET TOURNAMENT</span>
+                    <span class="marquee-dot">✦</span>
+                    <span>SENIOR &amp; JUNIOR FOOTBALL</span>
+                    <span class="marquee-dot">✦</span>
+                    <span>BADMINTON TOURNAMENTS</span>
+                    <span class="marquee-dot">✦</span>
+                    <span>VOLLEYBALL TOURNAMENT</span>
+                    <span class="marquee-dot">✦</span>
+                    <span>MINI-BAR NIGHT FOOTBALL</span>
+                    <span class="marquee-dot">✦</span>
+                    <span>SWIMMING COMPETITION</span>
+                    <span class="marquee-dot">✦</span>
+                    <span>COMMUNITY &amp; HUMANITY</span>
+                    <span class="marquee-dot">✦</span>
+                    <span>SINCE 2011</span>
+                    <span class="marquee-dot">✦</span>
+                </div>
+            </div>
+        </div>
 
 
         <!-- ================= STATS SECTION ================= -->
@@ -299,9 +439,9 @@
 
                 <div class="stat-item">
 
-                    <h2>01</h2>
+                    <h2>09</h2>
 
-                    <p>United Family</p>
+                    <p>Sports Events</p>
 
                 </div>
 

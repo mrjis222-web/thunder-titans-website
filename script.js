@@ -231,6 +231,109 @@ window.addEventListener("load", updateActiveNavigation);
 
 
 /* ========================================
+   3B. HEADER SCROLL & HERO LEGACY YEAR
+======================================== */
+
+const siteHeader = document.querySelector(".header");
+
+function updateHeaderScrollState() {
+
+    if (!siteHeader) return;
+
+    siteHeader.classList.toggle("scrolled", window.scrollY > 24);
+
+}
+
+window.addEventListener("scroll", updateHeaderScrollState, { passive: true });
+window.addEventListener("load", updateHeaderScrollState);
+
+const yearsActiveEl = document.getElementById("yearsActive");
+
+if (yearsActiveEl) {
+
+    const years = Math.max(1, new Date().getFullYear() - 2011);
+    yearsActiveEl.textContent = `${years}+`;
+
+}
+
+
+/* ========================================
+   3C. STATS COUNT-UP ANIMATION
+======================================== */
+
+const statsSection = document.querySelector(".stats-section");
+const statNumbers = document.querySelectorAll(".stats-section .stat-item h2");
+
+function animateStatValue(element) {
+
+    const rawText = element.textContent.trim();
+    const match = rawText.match(/^(\d+)(\+?)$/);
+
+    if (!match) return;
+
+    const target = parseInt(match[1], 10);
+    const suffix = match[2] || "";
+    const minDigits = match[1].length;
+    const duration = 1200;
+    const startValue = target > 1900 ? target - 40 : 0;
+    const startTime = performance.now();
+
+    function step(now) {
+
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(startValue + (target - startValue) * eased);
+
+        element.textContent =
+            String(current).padStart(minDigits, "0") + suffix;
+
+        if (progress < 1) {
+
+            requestAnimationFrame(step);
+
+        }
+
+    }
+
+    requestAnimationFrame(step);
+
+}
+
+const prefersReducedMotion =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (
+    statsSection &&
+    statNumbers.length &&
+    "IntersectionObserver" in window &&
+    !prefersReducedMotion
+) {
+
+    const statsObserver = new IntersectionObserver(
+        (entries, observer) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    statNumbers.forEach(animateStatValue);
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        },
+        { threshold: 0.35 }
+    );
+
+    statsObserver.observe(statsSection);
+
+}
+
+
+/* ========================================
    4. SCROLL REVEAL ANIMATION
 ======================================== */
 
