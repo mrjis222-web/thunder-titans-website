@@ -63,20 +63,30 @@
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "SportsOrganization",
-        "name": "Thunder Titans",
-        "url": "https://thunder-titans-website.vercel.app/",
-        "logo": "https://thunder-titans-website.vercel.app/favicon.png",
-        "foundingDate": "2011",
-        "description": "A sports, social and humanitarian club established in 2011 at Ruposi Zatra, Silimpur, Tangail, Bangladesh.",
-        "email": "thundertitans14@gmail.com",
-        "telephone": "+8801748418680",
-        "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Ruposi Zatra, Silimpur",
-            "addressLocality": "Tangail",
-            "addressCountry": "BD"
-        }
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "name": "Thunder Titans",
+                "alternateName": "Thunder Titans Club",
+                "url": "https://thunder-titans-website.vercel.app/"
+            },
+            {
+                "@type": "SportsOrganization",
+                "name": "Thunder Titans",
+                "url": "https://thunder-titans-website.vercel.app/",
+                "logo": "https://thunder-titans-website.vercel.app/favicon.png",
+                "foundingDate": "2011",
+                "description": "A sports, social and humanitarian club established in 2011 at Ruposi Zatra, Silimpur, Tangail, Bangladesh.",
+                "email": "thundertitans14@gmail.com",
+                "telephone": "+8801748418680",
+                "address": {
+                    "@type": "PostalAddress",
+                    "streetAddress": "Ruposi Zatra, Silimpur",
+                    "addressLocality": "Tangail",
+                    "addressCountry": "BD"
+                }
+            }
+        ]
     }
     </script>
 </head>
